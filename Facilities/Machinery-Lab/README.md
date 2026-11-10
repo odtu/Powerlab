@@ -35,4 +35,5 @@
 |Polat Öztürk      | Şahin    | 06/2027     | - | :heavy_check_mark: | - | -  |  -    |
 |Civan Serhat Çevik| Göl      | 06/2027     | - | :heavy_check_mark: | - | -  |  -    |
 |Abdülkadir Çenet  | Keysan   | 09/2027     | - | :heavy_check_mark: | - | -  |  -    |
+|Özgür Güven | Keysan   | 10/2027     | - | :heavy_check_mark: | - | -  |  -    |
 
