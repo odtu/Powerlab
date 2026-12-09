@@ -6,6 +6,8 @@
 
 IRFZ46N / 8 bacaklı entegre / B220K potlu PWM kartı (perfboard, yaklaşık 51 × 24 mm) için TPU kasa.
 
+Devre şeması: [`coffee-pump-timer-circuit.asc`](coffee-pump-timer-circuit.asc) (LTspice).
+
 ```
 py -3.11 kasa.py
 ```
