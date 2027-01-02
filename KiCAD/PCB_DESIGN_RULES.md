@@ -339,7 +339,7 @@ Lay the copper before routing any signal, in this order:
 **Power pads get their copper first**
 - Every pad in a power path sits in a copper area sized for its current. This covers MOSFET drain/source and diode pads, inductor and transformer pads, shunts, bulk and DC-link caps, regulator input/output pads, and the power pins of connectors.
 - Draw these areas before any signal track, so the power path gets the room it needs and the signals route around it.
-- Don't leave a power pad to the router, and don't connect it with a thin track. After the fill, check every power pad: it must sit in its area, solidly connected (high-current SMD pads on power pours have no thermal relief, see below; GND pads always do).
+- Don't leave a power pad to the router, and don't connect it with a thin track. After the fill, check every power pad: it must sit in its area, solidly connected (high-current SMD pads on power pours have no thermal relief, see below; GND pads do, except in a converter's power stage).
 
 **Pour nets and power rails**
 - **Never route a pour net between pads.** This covers GND, or any net that has a plane or pour.
@@ -392,8 +392,11 @@ k = 0.048 (outer layer), 0.024 (inner layer);  width [mil] = A / (1.378 · oz)
 
 **Pour quality**
 - Pads connected to pours use **thermal relief** so they can be soldered.
-  - **GND pours and planes always use thermal reliefs, never solid**, also for high-current GND pads: give those wider spokes (up to the pad's width) or more of them instead.
-  - The exception is high-current SMD pads on power pours (e.g. a MOSFET drain on its DC-bus copper, a switch node, a phase output), which connect solid.
+  - **GND pours and planes use thermal reliefs**, also for high-current GND pads: give those wider spokes (up to the pad's width) or more of them instead.
+  - **Exception, a switching converter's power stage:** the GND pins and exposed pad of the converter IC, the thermal vias under it, and the GND pads of its input and output capacitors connect solid. Spokes there add inductance to the switching loop and thermal resistance under the IC. Set it on these pads only; the GND pour itself stays on thermal reliefs.
+    - Connect both pads of a small capacitor (0603 and below) the same way, so both ends heat alike and the part doesn't stand up in the oven (tombstoning).
+    - Through-hole leads keep their spokes, or they can't be soldered well.
+  - High-current SMD pads on power pours (e.g. a MOSFET drain on its DC-bus copper, a switch node, a phase output) connect solid too.
 - Remove isolated copper islands, or stitch them to GND with vias. No floating copper. Minimum pour width ≥ 0.25 mm.
 - Look at the pour around every pad connection after the fill. A sliver or island between a track and a pad's clearance ring means the track doesn't enter the pad straight at its centre: reroute that end (§3.4).
 - Keep copper roughly balanced between top and bottom (pour both sides) to prevent board warp.
@@ -495,7 +498,7 @@ Do the silkscreen after the placement is finished. Don't move parts for their la
 - [ ] No tracks under inductors or transformers; switching tracks not on the same layer as high-current copper; high-speed signals without vias where possible (§3.4)
 - [ ] GND pads reach the pours (vias only at decoupling caps, plus pads still unconnected after routing); power rails as pours, or tracks at class width; every track enters its pad straight at the centre; no slivers or islands next to pads (§3.3, §3.4)
 - [ ] Only through-hole vias, all tented (except thermal pads)
-- [ ] Straight track pieces only at 0°, 45° and 90° (arcs fine, preferred on high-speed lines), no 90° corners or kinks, same-net neighbours joined directly, parallel runs parallel; GND pads with thermal reliefs (`check_routing` clean, §3.3, §3.4)
+- [ ] Straight track pieces only at 0°, 45° and 90° (arcs fine, preferred on high-speed lines), no 90° corners or kinks, same-net neighbours joined directly, parallel runs parallel; GND pads with thermal reliefs, solid in a converter's power stage (`check_routing` clean, §3.3, §3.4)
 - [ ] Board Setup shows the lab constraints and net classes (§2.6), not KiCad's defaults; signal tracks 0.15 mm; test points small (§3.2)
 - [ ] Parts placed for short connections, on both sides where that's shorter; passives with pads facing their pins, rows in pin order, chains in signal order, no crossing airwires inside a block (§3.2)
 - [ ] Polarized parts aligned; assembly spacing, keep-outs (both sides) and fiducials per §3.2 (`check_part_spacing` clean)
